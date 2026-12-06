@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استديو هارو | دبلجة أنمي وكرتون وأفلام</title>
+<meta name="description" content="استديو هارو: دبلجة عربية للأنمي ومسلسلات وأفلام الكرتون.">
+<meta property="og:title" content="استديو هارو"><meta name="theme-color" content="#0d0a1a">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a1a;--card:#1a1430;--line:#2e2452;--tx:#f4efff;--mu:#a99fc9;--a:#ff5fa2;--b:#7c5cff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,system-ui,sans-serif;color:var(--tx);background:radial-gradient(circle at 80% -10%,#3a1c70 0,transparent 50%),radial-gradient(circle at 0 30%,#4a1646 0,transparent 40%),var(--bg) fixed;background-size:140% 140%;animation:bg 18s ease infinite alternate;min-height:100vh}
+@keyframes bg{to{background-position:100% 100%}}
+.w{max-width:1000px;margin:auto;padding:16px}
+header{text-align:center;padding:30px 8px 6px}
+.logo{display:inline-block;font-size:34px;background:linear-gradient(135deg,var(--a),var(--b));border-radius:20px;padding:8px 16px;margin-bottom:8px;box-shadow:0 0 30px #7c5cff77;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+h1{margin:0;font-size:clamp(40px,10vw,76px);font-weight:900;background:linear-gradient(90deg,var(--a),#ffb86b,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ff5fa255)}
+.sub,.mu{color:var(--mu)}.sub{margin:4px 0 0}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#0d0a1acc;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:10px;margin:14px 0}
+button,.btn{font:inherit;cursor:pointer;border-radius:12px;padding:9px 16px;color:var(--tx);background:var(--card);border:1px solid var(--line);transition:.2s;text-decoration:none;display:inline-block}
+button:hover{transform:translateY(-2px);border-color:var(--a)}
+.pri,.on{background:linear-gradient(90deg,var(--a),var(--b))!important;border:0!important;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{border-radius:18px;padding:14px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;border:1px solid var(--line);transition:.25s;position:relative;overflow:hidden;box-shadow:0 6px 18px #0006}
+.card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 30px #ff5fa233}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#000a,transparent 60%)}
+.card>*{position:relative;z-index:1}.card b{font-size:18px}.card small{color:#ffffffcc}
+.ico{font-size:46px;position:absolute!important;top:14px;right:14px}
+.hero{border-radius:22px;padding:26px 18px;margin:6px 0 16px;text-align:center;background:linear-gradient(135deg,#ff5fa233,#7c5cff33);border:1px solid var(--line)}
+.hero h2{margin:0 0 6px;font-size:clamp(20px,5vw,30px)}.hero p{margin:0;color:var(--mu)}
+.cats,.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px}.cats button,.tabs button{white-space:nowrap}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.ep{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}.ep:last-child{border:0}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:#120d26;border:1px solid var(--line);border-radius:10px;padding:9px;margin:5px 0}
+.ad{text-align:center;border:1px dashed var(--a);border-radius:14px;padding:12px;margin:14px 0;color:var(--mu)}.ad a{color:#ffb86b;font-weight:700}
+.cm{padding:10px 0;border-bottom:1px solid var(--line)}.cm small{color:var(--mu)}.cm img{width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-left:6px}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}.modal .box{width:100%;max-width:440px;margin:0}
+footer{text-align:center;color:var(--mu);padding:26px 0 10px;font-size:14px}
+</style></head><body><div class="w">
+<header><div class="logo">🎙️</div><h1>استديو هارو</h1><p class="sub">دبلجة أنمي وكرتون وأفلام بصوتنا وشغفنا</p></header>
+<nav id="nav"></nav><div id="app"></div><footer>© استديو هارو · كل الحقوق محفوظة</footer></div>
+<script type="module">
+import{createClient}from"https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+
+/* ===== غيّر الإعدادات دي (شوف README) ===== */
+const SB_URL="https://gcqewpmcgrtocelnrmay.supabase.co";
+const SB_KEY="sb_publishable_f-zcu4XwVDp-ar1yFtsa6Q_aiG4TGlu";
+const OWNER="studio.haro.eg.1.1@gmail.com";   // إيميلك (نفس الإيميل في supabase.sql)
+const ADS_CLIENT="";                    // مثال: ca-pub-1234567890123456 بعد قبول أدسنس
+const ADS_SLOT="";                      // رقم وحدة الإعلان من أدسنس
+/* ========================================== */
+
+const sb=createClient(SB_URL,SB_KEY);
+const ROLES={artist:'رسام',editor:'مونتير',dubber:'مدبلج'};
+const CATS={anime:['أنمي','🎌'],cartoon:['مسلسلات كرتون','🧸'],cmovie:['أفلام كرتون','🎬'],movie:['أفلام','🍿']};
+const S={view:'home',id:null,season:0,cat:'all',anime:[],comments:[],apps:[],admins:[],ad:null,u:null,own:false,adm:false,modal:null,draft:'',subs:false};
+const $=i=>document.getElementById(i),sv=i=>($(i)||{}).value||'',now=()=>Date.now();
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ok=u=>/^https:\/\//.test(u||'');
+const ci=a=>CATS[a.cat]||CATS.anime;
+const cur=()=>S.anime.find(a=>a.id==S.id);
+const grad=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return`linear-gradient(160deg,hsl(${h},70%,38%),hsl(${(h+60)%360},70%,18%))`};
+const ads=()=>{let h='';if(S.ad&&S.ad.t)h+=`<div class="ad">${ok(S.ad.l)?`<a href="${esc(S.ad.l)}" target="_blank" rel="noopener sponsored">${esc(S.ad.t)}</a>`:esc(S.ad.t)}<br><small>إعلان</small></div>`;
+ if(ADS_CLIENT)h+=`<ins class="adsbygoogle" style="display:block" data-ad-client="${ADS_CLIENT}" data-ad-slot="${ADS_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;return h};
+if(ADS_CLIENT){const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS_CLIENT;s.crossOrigin='anonymous';document.head.appendChild(s)}
+const pushAds=()=>{if(ADS_CLIENT)document.querySelectorAll('ins.adsbygoogle:not([data-done])').forEach(e=>{e.dataset.done=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(x){}})};
+
+const nav=()=>{let h=`<button onclick="go('home')">الرئيسية</button>`;
+ for(const k in ROLES)h+=`<button class="pri" onclick="openApply('${k}')">قدّم ك${ROLES[k]}</button>`;
+ if(S.adm)h+=`<button onclick="go('admin')">لوحة التحكم</button>`;
+ h+=S.u?`<button onclick="out()">خروج (${esc((S.u.displayName||'').split(' ')[0])})</button>`:`<button onclick="login()">دخول</button>`;$('nav').innerHTML=h};
+const home=()=>{const l=S.anime.filter(a=>S.cat=='all'||(a.cat||'anime')==S.cat);
+ let h=ads()+`<div class="hero"><h2>أهلاً بيك في عالم الدبلجة 🎧</h2><p>أنمي · كرتون · أفلام بصوت عربي</p></div><div class="cats"><button class="${S.cat=='all'?'on':''}" onclick="setCat('all')">✨ الكل</button>`;
+ for(const k in CATS)h+=`<button class="${S.cat==k?'on':''}" onclick="setCat('${k}')">${CATS[k][1]} ${CATS[k][0]}</button>`;h+='</div>';
+ if(!l.length)return h+'<div class="box mu">لسه مفيش محتوى هنا.</div>';
+ h+='<div class="grid">';l.forEach(a=>h+=`<div class="card" style="background:${grad(a.title)}" onclick="go('anime','${a.id}')"><span class="ico">${ci(a)[1]}</span><b>${esc(a.title)}</b><small>${ci(a)[0]} · ${(a.seasons||[]).length} مواسم</small></div>`);return h+'</div>'+ads()};
+const animeV=()=>{const a=cur();if(!a)return'<div class="box mu">جاري التحميل...</div>';const ss=a.seasons||[],s=ss[S.season];
+ let h=`<button onclick="go('home')">← رجوع</button><h2>${ci(a)[1]} ${esc(a.title)}</h2><p class="mu">${esc(a.desc)}</p>${ads()}<div class="tabs">`;
+ ss.forEach((x,i)=>h+=`<button class="${i==S.season?'on':''}" onclick="S.season=${i};render()">${esc(x.name)}</button>`);
+ if(S.adm)h+=`<button onclick="addSeason()">+ موسم</button>`;h+='</div><div class="box">';
+ if(!s)h+='<span class="mu">مفيش مواسم لسه.</span>';else{
+  (s.eps||[]).forEach((e,i)=>h+=`<div class="ep"><span>حلقة ${esc(e.n)}${e.t?' – '+esc(e.t):''}</span><span>${ok(e.u)?`<a class="btn pri" href="${esc(e.u)}" target="_blank" rel="noopener">شاهد</a>`:''}${S.adm?` <button onclick="delEp(${i})">حذف</button>`:''}</span></div>`);
+  if(!(s.eps||[]).length)h+='<span class="mu">مفيش حلقات لسه.</span>';
+  if(S.adm)h+=`<hr><input id="en" placeholder="رقم الحلقة"><input id="et" placeholder="اسم الحلقة (اختياري)"><input id="eu" dir="ltr" placeholder="https:// رابط الحلقة"><button class="pri" onclick="addEp()">نشر الحلقة</button>`}
+ h+='</div><h3>التعليقات</h3><div class="box">';
+ const cs=S.comments.filter(c=>c.a==a.id).sort((x,y)=>y.ts-x.ts);
+ cs.forEach(c=>h+=`<div class="cm">${c.p&&ok(c.p)?`<img src="${esc(c.p)}" alt="">`:''}<b>${esc(c.n||'عضو')}</b> <small>${new Date(c.ts).toLocaleDateString('ar-EG')}</small>${S.adm||(S.u&&S.u.uid==c.u)?` <button onclick="delCm('${c.id}')">حذف</button>`:''}<div>${esc(c.t)}</div></div>`);
+ if(!cs.length)h+='<span class="mu">كن أول من يعلّق.</span>';
+ return h+(S.u?`<textarea id="ct" rows="3" placeholder="اكتب تعليقك..." oninput="S.draft=this.value">${esc(S.draft)}</textarea><button class="pri" onclick="addCm()">إرسال</button>`:`<p><button class="pri" onclick="login()">سجّل دخول عشان تعلّق</button></p>`)+'</div>'+ads()};
+const applyV=()=>`<div class="modal"><div class="box"><h3>تقديم ك${ROLES[S.modal]}</h3><input id="an" placeholder="الاسم" value="${esc(S.u&&S.u.displayName)}"><input id="ac" placeholder="تواصل (واتساب / ديسكورد)"><input id="al" dir="ltr" placeholder="https:// رابط أعمالك"><textarea id="am" rows="3" placeholder="عرّفنا بنفسك"></textarea><button class="pri" onclick="sendApp()">إرسال</button> <button onclick="S.modal=null;render()">إلغاء</button></div></div>`;
+const adminV=()=>{let h=`<h2>لوحة التحكم</h2><div class="box"><h3>إضافة جديدة</h3><select id="nc">${Object.keys(CATS).map(k=>`<option value="${k}">${CATS[k][0]}</option>`).join('')}</select><input id="nt" placeholder="الاسم"><textarea id="nd" rows="2" placeholder="وصف قصير"></textarea><button class="pri" onclick="addAnime()">نشر</button></div>`;
+ if(S.own){h+=`<div class="box"><h3>الإعلانات (رعاة)</h3><input id="adt" placeholder="نص الإعلان" value="${esc((S.ad||{}).t)}"><input id="adl" dir="ltr" placeholder="https:// رابط الإعلان" value="${esc((S.ad||{}).l)}"><button class="pri" onclick="saveAd()">حفظ</button></div>`;
+  h+='<div class="box"><h3>الأدمنز (نشر فقط)</h3>';S.admins.forEach(e=>h+=`<div class="ep"><span dir="ltr">${esc(e)}</span><button onclick="rmAdmin('${esc(e)}')">إزالة</button></div>`);
+  h+=`<input id="ae" dir="ltr" placeholder="إيميل جوجل بتاع الأدمن"><button class="pri" onclick="mkAdmin()">تعيين</button></div>`}
+ h+=`<div class="box"><h3>التقديمات (${S.apps.length})</h3>`;S.apps.sort((a,b)=>b.ts-a.ts).forEach(p=>h+=`<div class="cm"><b>${ROLES[p.r]||''}</b> – ${esc(p.n)}<br><small>${esc(p.c)} ${ok(p.l)?`| <a href="${esc(p.l)}" target="_blank" rel="noopener">أعمال</a>`:''}</small><div>${esc(p.m)}</div></div>`);return h+'</div>'};
+const loginV=()=>`<div class="modal"><div class="box"><h3>تسجيل الدخول</h3><input id="le" type="email" dir="ltr" placeholder="الإيميل"><input id="lp" type="password" dir="ltr" placeholder="الباسورد (6 حروف على الأقل)"><button class="pri" onclick="doAuth(false)">دخول</button> <button onclick="doAuth(true)">حساب جديد</button> <button onclick="S.modal=null;render()">إلغاء</button></div></div>`;
+window.render=()=>{nav();$('app').innerHTML=(S.view=='home'?home():S.view=='anime'?animeV():S.view=='admin'&&S.adm?adminV():'')+(S.modal=='login'?loginV():S.modal?applyV():'');pushAds()};
+const hash=()=>{const m=location.hash.match(/^#a\/(.+)$/);S.view=m?'anime':location.hash=='#admin'?'admin':'home';S.id=m?m[1]:null;S.season=0;render();scrollTo(0,0)};
+addEventListener('hashchange',hash);
+const q=async p=>{const r=await p;if(r.error)alert('خطأ: '+r.error.message);return r};
+const load=async()=>{
+ const[a,c,cf]=await Promise.all([sb.from('anime').select('*'),sb.from('comments').select('*'),sb.from('config').select('*').eq('id','main')]);
+ S.anime=(a.data||[]).map(r=>({...r,desc:r.descr})).sort((x,y)=>y.ts-x.ts);S.comments=c.data||[];S.ad=cf.data&&cf.data[0]?cf.data[0].ad:null;
+ if(S.adm){const p=await sb.from('apps').select('*');S.apps=p.data||[];if(S.own){const m=await sb.from('admins').select('*');S.admins=(m.data||[]).map(x=>x.email)}}
+ render()};
+const upd=async(a,ss)=>{await q(sb.from('anime').update({seasons:ss}).eq('id',a.id));await load()};
+Object.assign(window,{S,
+ go:(v,id)=>{location.hash=v=='anime'?'a/'+id:v=='admin'?'admin':''; if(v=='home')history.replaceState(null,'',location.pathname),hash()},
+ setCat:c=>{S.cat=c;render()},
+ login:()=>{S.modal='login';render()},
+ doAuth:async up=>{const email=sv('le').trim().toLowerCase(),password=sv('lp');if(!email||!password)return;
+  const r=up?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+  if(r.error)return alert(r.error.message);
+  if(up&&!r.data.session)alert('اتبعتلك إيميل تأكيد. افتحه وبعدين سجّل دخول.');S.modal=null;render()},
+ out:()=>sb.auth.signOut(),
+ openApply:k=>{if(!S.u)return login();S.modal=k;render()},
+ addAnime:async()=>{const t=sv('nt').trim();if(!t)return;await q(sb.from('anime').insert({id:'a'+now(),title:t,cat:sv('nc'),descr:sv('nd'),seasons:[],ts:now()}));await load();go('home')},
+ addSeason:async()=>{const a=cur(),ss=[...(a.seasons||[])];ss.push({name:'الموسم '+(ss.length+1),eps:[]});S.season=ss.length-1;await upd(a,ss)},
+ addEp:async()=>{const a=cur(),ss=JSON.parse(JSON.stringify(a.seasons)),n=sv('en').trim();if(!n)return;ss[S.season].eps.push({n,t:sv('et'),u:ok(sv('eu'))?sv('eu'):''});await upd(a,ss)},
+ delEp:async i=>{const a=cur(),ss=JSON.parse(JSON.stringify(a.seasons));ss[S.season].eps.splice(i,1);await upd(a,ss)},
+ addCm:async()=>{const t=sv('ct').trim();if(!t||!S.u)return;S.draft='';await q(sb.from('comments').insert({id:'c'+now(),a:S.id,u:S.u.uid,n:S.u.displayName||'عضو',t:t.slice(0,500),ts:now()}));await load()},
+ delCm:async id=>{await q(sb.from('comments').delete().eq('id',id));await load()},
+ sendApp:async()=>{const n=sv('an').trim();if(!n)return;const r=await q(sb.from('apps').insert({id:'p'+now(),r:S.modal,n,c:sv('ac'),l:sv('al'),m:sv('am'),u:S.u.uid,ts:now()}));if(r.error)return;S.modal=null;render();alert('تم إرسال تقديمك، شكراً!')},
+ saveAd:async()=>{await q(sb.from('config').upsert({id:'main',ad:{t:sv('adt'),l:sv('adl')}}));await load()},
+ mkAdmin:async()=>{const e=sv('ae').trim().toLowerCase();if(e){await q(sb.from('admins').insert({email:e}));await load()}},
+ rmAdmin:async e=>{await q(sb.from('admins').delete().eq('email',e));await load()}});
+const sync=async ses=>{const u=ses&&ses.user,e=u&&u.email?u.email.toLowerCase():'';
+ S.u=u?{uid:u.id,displayName:e.split('@')[0],photoURL:'',email:e}:null;
+ S.own=!!u&&e==OWNER.toLowerCase();S.adm=S.own;
+ if(u&&!S.own){const r=await sb.from('admins').select('email').eq('email',e);S.adm=!!(r.data&&r.data.length)}
+ await load()};
+sb.auth.onAuthStateChange((_e,ses)=>{setTimeout(()=>sync(ses),0)});
+hash();load();
+</script></body></html>
